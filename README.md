@@ -95,7 +95,7 @@ The plugin requires an OpenWeatherMap API key to fetch weather data. Follow thes
 
 Once you have your API key:
 
-1. In WordPress admin, navigate to **Settings > Weather Station**
+1. In WordPress admin, navigate to **Weather Stations > Settings**
 2. Paste your API key in the "OpenWeatherMap API Key" field
 3. Click **Save Settings**
 4. The plugin will validate the key format (32 alphanumeric characters)
