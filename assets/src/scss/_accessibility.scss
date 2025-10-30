@@ -1,0 +1,356 @@
+/**
+ * Accessibility styles
+ * Focus styles, skip links, screen reader utilities, and WCAG AA compliance
+ */
+
+// Screen reader only utility class
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// Skip links for keyboard navigation
+.skip-links {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 100%;
+  background: #667eea;
+  
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 1rem 1.5rem;
+    background: #667eea;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-bottom: 3px solid #764ba2;
+    transition: all 0.2s ease;
+    
+    &:focus {
+      left: 0;
+      outline: 3px solid #ffd700;
+      outline-offset: 0;
+      z-index: 10001;
+    }
+    
+    &:hover {
+      background: #5568d3;
+    }
+  }
+}
+
+// Focus styles for interactive elements
+*:focus {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+// Enhanced focus styles for buttons
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+// Focus styles for map container
+#map:focus {
+  outline: 4px solid #667eea;
+  outline-offset: -4px;
+}
+
+// Keyboard-focused marker styles
+.leaflet-marker-icon.keyboard-focused {
+  filter: drop-shadow(0 0 12px rgba(102, 126, 234, 1)) 
+          drop-shadow(0 0 24px rgba(102, 126, 234, 0.6));
+  transform: scale(1.2);
+  z-index: 1001 !important;
+  animation: pulse-focus 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-focus {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px rgba(102, 126, 234, 1)) 
+            drop-shadow(0 0 24px rgba(102, 126, 234, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(102, 126, 234, 1)) 
+            drop-shadow(0 0 32px rgba(102, 126, 234, 0.8));
+  }
+}
+
+// Station marker button accessibility
+.station-marker-btn {
+  cursor: pointer;
+  
+  &:focus {
+    outline: 3px solid #ffd700;
+    outline-offset: 4px;
+    border-radius: 50%;
+  }
+}
+
+// Sidebar focus improvements
+.weather-sidebar {
+  .bookmark-btn:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+  }
+  
+  .unit-btn:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+  }
+  
+  .retry-button:focus {
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+  }
+}
+
+// Location card focus styles
+.location-card {
+  &:focus-within {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+  }
+  
+  .remove-bookmark-btn:focus {
+    outline: 3px solid #d32f2f;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.2);
+  }
+}
+
+// Leaflet control focus improvements
+.leaflet-control-zoom {
+  a:focus {
+    outline: 3px solid #667eea;
+    outline-offset: -3px;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  *:focus {
+    outline-width: 4px;
+    outline-color: #000;
+  }
+  
+  .skip-link:focus {
+    outline: 4px solid #000;
+    background: #ffff00;
+    color: #000;
+  }
+  
+  button:focus,
+  a:focus {
+    outline-width: 4px;
+    outline-color: #000;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .leaflet-marker-icon.keyboard-focused {
+    animation: none;
+  }
+  
+  .scroll-indicator {
+    animation: none;
+  }
+}
+
+// Focus visible polyfill (for browsers that don't support :focus-visible)
+.js-focus-visible :focus:not(.focus-visible) {
+  outline: none;
+}
+
+.js-focus-visible .focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+// Ensure sufficient color contrast for text
+// Primary gradient text should have fallback
+.location-temp {
+  // Fallback for browsers that don't support background-clip
+  color: #667eea;
+}
+
+// Ensure links have sufficient contrast
+a {
+  color: #5568d3;
+  
+  &:hover,
+  &:focus {
+    color: #3d4db8;
+  }
+}
+
+// Error messages should have sufficient contrast
+.error-message {
+  p {
+    color: #c62828; // Darker red for better contrast
+  }
+}
+
+// Loading text contrast
+.loading-animation p {
+  color: #555; // Darker for better contrast
+}
+
+// Detail labels contrast
+.detail-label {
+  color: #555; // Darker for better contrast
+}
+
+// Ensure cache notice has good contrast
+.cache-notice {
+  color: #555;
+  background: #e8eaf6;
+  border-left-color: #5568d3;
+}
+
+// Responsive focus styles
+@media (max-width: 768px) {
+  *:focus {
+    outline-width: 2px;
+    outline-offset: 1px;
+  }
+  
+  .skip-link:focus {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Touch target sizes (minimum 44x44px for WCAG AA)
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .unit-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .bookmark-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .remove-bookmark-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .leaflet-control-zoom a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+// Keyboard navigation helper text
+.keyboard-help {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem;
+  color: #333;
+  max-width: 300px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  
+  &.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #667eea;
+  }
+  
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    
+    li {
+      margin-bottom: 0.25rem;
+      line-height: 1.4;
+    }
+  }
+  
+  .close-help {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+    
+    &:hover {
+      color: #333;
+    }
+    
+    &:focus {
+      outline: 2px solid #667eea;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Show keyboard help when map is focused
+#map:focus ~ .keyboard-help,
+#map:focus-within ~ .keyboard-help {
+  opacity: 1;
+  pointer-events: auto;
+}

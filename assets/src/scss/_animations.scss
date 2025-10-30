@@ -1,0 +1,109 @@
+/**
+ * Animation styles for scroll-driven effects
+ */
+
+// Gradient overlay for header section
+.gradient-overlay {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.85) 0%, rgba(118, 75, 162, 0.85) 100%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.1s linear;
+  z-index: 1;
+  will-change: opacity;
+}
+
+// Ensure header content is above overlay
+.header-section {
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// Sidebar scroll animation
+.weather-sidebar {
+  // Initial state: hidden off-screen to the left
+  transform: translateX(-100%);
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+// Performance optimization
+.map-page {
+  // Enable GPU acceleration for smooth animations
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+// Smooth scroll behavior
+html {
+  scroll-behavior: smooth;
+}
+
+// Loading animation for spinner
+@keyframes spin {
+  0% { 
+    transform: rotate(0deg); 
+  }
+  100% { 
+    transform: rotate(360deg); 
+  }
+}
+
+// Fade in animation
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Slide in from left
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+// Pulse animation for active markers
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+// Accessibility: Respect user's motion preferences
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .gradient-overlay,
+  .weather-sidebar {
+    transition: none !important;
+  }
+}

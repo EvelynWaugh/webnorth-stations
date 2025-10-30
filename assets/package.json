@@ -1,0 +1,22 @@
+{
+  "name": "webnorth-weather-station",
+  "version": "1.0.0",
+  "description": "Front-end assets for Weather Station WordPress Plugin",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["wordpress", "weather", "leaflet", "map"],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.10.0",
+  "devDependencies": {
+    "sass": "^1.93.2",
+    "vite": "^7.1.12"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}
