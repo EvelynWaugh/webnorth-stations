@@ -29,6 +29,7 @@ An interactive WordPress plugin that displays weather stations on an OpenStreetM
 - **Interactive Map**: OpenStreetMap-based map with Leaflet.js for smooth interactions
 - **Real-Time Weather Data**: Fetch current weather conditions from OpenWeatherMap API
 - **Smart Caching**: 24-hour server-side caching to reduce API calls and improve performance
+- **Configurable Station Activation**: Set maximum distance for activating stations when clicking on the map
 - **Scroll-Driven Animations**: Smooth transitions between header and map sections
 - **Temperature Toggle**: Switch between Celsius and Fahrenheit with persistent preferences
 - **Bookmark System**: Save favorite stations for quick access
@@ -102,6 +103,33 @@ Once you have your API key:
 
 **Security Note**: The API key is stored securely in WordPress options and is never exposed to client-side JavaScript. All weather requests are proxied through the WordPress REST API.
 
+### Configuring Map Settings
+
+The plugin includes configurable map interaction settings:
+
+**Nearest Station Distance**
+
+This setting controls the maximum distance for activating a weather station when clicking on the map:
+
+1. Navigate to **Weather Stations > Settings**
+2. Scroll to the "Map Settings" section
+3. Set the "Nearest Station Distance" value (in kilometers)
+   - **Default**: 500 km
+   - **Range**: 1 to 10,000 km
+4. Click **Save Settings**
+
+**How it works:**
+- When you click anywhere on the map, the plugin finds the nearest weather station to your click location
+- If the nearest station is within the configured distance, it will be activated and its weather data displayed
+- If no station is within the configured distance, no station will be activated
+- This prevents accidentally activating distant stations when clicking on empty areas of the map
+- Clicking directly on a station marker always activates that station, regardless of this setting
+
+**Use cases:**
+- **Small distance (50-100 km)**: For regions with many closely-spaced stations, prevents activating distant stations
+- **Medium distance (500 km, default)**: Balanced setting suitable for most use cases
+- **Large distance (1000+ km)**: For sparse station networks or global coverage
+
 ## Creating Weather Stations
 
 Weather stations are managed as custom posts in WordPress admin.
@@ -156,9 +184,11 @@ There are multiple ways to activate a station and view its weather data:
 **Method 1: Click on the Map**
 
 - Click anywhere on the map
-- The nearest weather station to your click will be activated
+- The nearest weather station to your click will be activated (if within the configured distance limit)
 - The map will center on the station
 - The sidebar will slide in with weather data
+- **Note**: The maximum activation distance can be configured in **Weather Stations > Settings** (default: 500 km)
+- If no station is within the configured distance, nothing will happen
 
 **Method 2: Direct URL**
 
@@ -307,8 +337,22 @@ POST /wp-json/webnorth/v1/weather/{id}
 - **Weather Stations**: Custom post type `weather_station`
 - **Coordinates**: Post meta fields `_station_lat` and `_station_lng`
 - **API Key**: WordPress option `webnorth_api_key`
+- **Nearest Distance**: WordPress option `webnorth_nearest_distance` (default: 500 km)
 - **Bookmarks**: Browser localStorage `webnorth_bookmarks`
 - **Temperature Unit**: Browser localStorage `webnorth_temp_unit`
+
+### Map Interaction Logic
+
+The plugin uses the Haversine formula to calculate distances between coordinates:
+
+1. When a user clicks on the map, the click coordinates are captured
+2. The plugin calculates the distance from the click point to each weather station
+3. The nearest station is identified
+4. If the nearest station is within the configured maximum distance (from Settings), it is activated
+5. If no station is within the maximum distance, no action is taken
+6. Clicking directly on a station marker bypasses the distance check and always activates that station
+
+This prevents accidentally activating distant stations when exploring the map and provides a better user experience.
 
 ### Browser Support
 
@@ -352,6 +396,18 @@ POST /wp-json/webnorth/v1/weather/{id}
 2. Check that stations have valid latitude and longitude values
 3. Ensure coordinates are within valid ranges
 4. Try zooming out on the map
+
+### Station Not Activating on Map Click
+
+**Problem**: Clicking on the map doesn't activate any station
+
+**Solutions**:
+
+1. Check if there are any stations within the configured maximum distance
+2. Increase the "Nearest Station Distance" in **Weather Stations > Settings** (default: 500 km)
+3. Try clicking directly on a station marker instead of empty map areas
+4. Verify stations have valid coordinates and are published
+5. Check browser console for JavaScript errors
 
 ### API Key Errors
 
